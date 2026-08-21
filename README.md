@@ -25,6 +25,8 @@ sequenceDiagram
   OpenEnv-->>Agent: observation (mode-filtered)
 ```
 
+OpenEnv/Docker architecture:
+
 ```mermaid
 flowchart LR
   Agent[Agent_client]
