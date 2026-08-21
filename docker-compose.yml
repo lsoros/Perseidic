@@ -1,0 +1,11 @@
+# Local-only OpenEnv server. Not used for Hugging Face Spaces.
+services:
+  perseidic:
+    build: .
+    image: perseidic-env:local
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./logs:/app/logs
+      - ./configs:/app/configs:ro
+      - ./data/locales:/app/data/locales:ro

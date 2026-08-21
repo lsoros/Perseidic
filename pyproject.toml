@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "perseidic"
+version = "0.5.0"
+description = "OpenEnv-compatible walking / photography environment (Godot sim authority)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10,<3.13"
+authors = [{ name = "Lisa" }]
+dependencies = [
+  "openenv>=0.4.1",
+  "pydantic>=2.0",
+  "PyYAML>=6.0",
+  "Pillow>=10.0",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27", "websockets>=12.0"]
+
+[project.scripts]
+perseidic-server = "perseidic.server:main"
+
+# hatchling auto-discovers src/perseidic (do not set packages = ["src/..."])
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/perseidic",
+  "/configs",
+  "/data",
+  "/godot",
+  "/scripts",
+  "/tests",
+  "/Dockerfile",
+  "/docker-compose.yml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+  "docker: builds/runs local Docker image (opt-in via PERSEIDIC_DOCKER_TEST=1)",
+]

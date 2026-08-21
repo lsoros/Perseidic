@@ -1,0 +1,33 @@
+# Perseidic episode / study defaults (v0.5)
+max_steps: 120
+rotation_degrees: 90
+fail_actions_consume_budget: true
+
+# none | neg_failed_actions | photos_taken | photos_submitted
+reward_scheme: none
+
+# rgb | glyph | structured_only
+observation_mode: rgb
+
+# Play default: false. Study/training: true exposes last-step success/error to the agent.
+expose_step_errors: false
+
+mode_preamble_version: "v0.5"
+
+sim:
+  # inprocess: Python still-graph (dev / no Godot). godot: RPC to Godot sim authority.
+  backend: inprocess
+  godot:
+    host: 127.0.0.1
+    port: 8765
+    # Launch Godot automatically when backend is godot (requires GODOT_BIN or godot on PATH)
+    auto_launch: false
+    project_dir: godot/perseidic_sim
+
+locale:
+  id: bushwick
+  path: data/locales/bushwick
+
+logging:
+  dir: logs
+  write_episode_jsonl: true

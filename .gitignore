@@ -1,17 +1,45 @@
-# Godot 4+ specific ignores
+# Godot 4+
 .godot/
 .nomedia
-
-# Godot-specific ignores
 .import/
 export.cfg
 export_credentials.cfg
 *.tmp
-
-# Imported translations (automatically generated from CSV files)
 *.translation
-
-# Mono-specific ignores
 .mono/
 data_*/
 mono_crash.*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Perseidic runtime
+logs/
+logs/_test*/
+*.log
+
+# Locale secrets / bulky caches (keep graph stubs tracked)
+data/locales/**/cache/
+data/locales/**/raw/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

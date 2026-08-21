@@ -1,0 +1,63 @@
+{
+  "locale_id": "bushwick",
+  "description": "Budget-sized still-graph stub (~action budget 120). Not a full Bushwick map.",
+  "rotation_degrees": 90,
+  "start": { "node_id": "myrtle_wyckoff", "facing": 0 },
+  "nodes": [
+    {
+      "id": "myrtle_wyckoff",
+      "label": "Myrtle / Wyckoff (stub)",
+      "edges": { "0": "knickerbocker_n", "90": null, "180": "flushing_s", "270": null },
+      "stills": {
+        "0": "stills/myrtle_wyckoff_0.png",
+        "90": "stills/myrtle_wyckoff_90.png",
+        "180": "stills/myrtle_wyckoff_180.png",
+        "270": "stills/myrtle_wyckoff_270.png"
+      }
+    },
+    {
+      "id": "knickerbocker_n",
+      "label": "Knickerbocker north (stub)",
+      "edges": { "0": "starrette_n", "90": null, "180": "myrtle_wyckoff", "270": null },
+      "stills": {
+        "0": "stills/knickerbocker_n_0.png",
+        "90": "stills/knickerbocker_n_90.png",
+        "180": "stills/knickerbocker_n_180.png",
+        "270": "stills/knickerbocker_n_270.png"
+      }
+    },
+    {
+      "id": "starrette_n",
+      "label": "Further north stub",
+      "edges": { "0": null, "90": "side_street_e", "180": "knickerbocker_n", "270": null },
+      "stills": {
+        "0": "stills/starrette_n_0.png",
+        "90": "stills/starrette_n_90.png",
+        "180": "stills/starrette_n_180.png",
+        "270": "stills/starrette_n_270.png"
+      }
+    },
+    {
+      "id": "side_street_e",
+      "label": "Side street stub",
+      "edges": { "0": null, "90": null, "180": null, "270": "starrette_n" },
+      "stills": {
+        "0": "stills/side_street_e_0.png",
+        "90": "stills/side_street_e_90.png",
+        "180": "stills/side_street_e_180.png",
+        "270": "stills/side_street_e_270.png"
+      }
+    },
+    {
+      "id": "flushing_s",
+      "label": "South stub",
+      "edges": { "0": "myrtle_wyckoff", "90": null, "180": null, "270": null },
+      "stills": {
+        "0": "stills/flushing_s_0.png",
+        "90": "stills/flushing_s_90.png",
+        "180": "stills/flushing_s_180.png",
+        "270": "stills/flushing_s_270.png"
+      }
+    }
+  ]
+}
