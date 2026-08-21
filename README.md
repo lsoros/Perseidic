@@ -20,7 +20,7 @@ sequenceDiagram
   participant Godot
   Agent->>OpenEnv: step(action)
   OpenEnv->>Godot: apply action, advance one tick
-  Godot->>Godot: update waves, pose, camera
+  Godot->>Godot: update physical environment (v1.0), camera (v2.0)
   Godot-->>OpenEnv: state plus optional frames
   OpenEnv-->>Agent: observation (mode-filtered)
 ```
@@ -39,4 +39,4 @@ flowchart LR
   Godot -->|raw_state_plus_frame| Env
 ```
 
-While the original aims of the project are rooted in subjective evaluation, with a human sifting through the output photo archives, this project was also designed to support objective evaluation, and reward schemes can be configured/selected via YAML files. This might be useful for the purposes of, e.g., bootstrapping an agent to learn the action space.
+While the original aims of the project are rooted in subjective evaluation, with a human sifting through the output photo archives, this project was also designed to support objective evaluation, and reward schemes can be configured/selected via YAML files. This might be useful for the purposes of, e.g., bootstrapping an agent to learn the action space. This codebase was intentionally designed with a configuration-forward strategy, so that the base infrastructure can be extended on an as-needed basis and easily validated and verified incrementally.
