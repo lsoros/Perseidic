@@ -2,12 +2,14 @@
 This repository is a prototype of an RL environment that serves as an interface for exploring how agents (in the LLM sense) explore. v0.5 is a walking sim based on Bushwick, which is a neighborhood in New York City. The current version has placeholders for open source street view images, which will soon be replaced by those images themselves. (The code that is currently visible was built minimally for the purposes of incremental testing). v1.0, which was the original goal, will be more artistic and is based on a poem I wrote on the subway.
 
 The environment is meant to provide a substrate for exploring embodiment using game design concepts. This environment is a Myst-like walking simulator with photography game elements. The action space consists of the following verbs:
+```
 - move_forward
 - rotate_right
 - rotate_left
 - take_photo (with caption)
 - delete_photo
 - submit (ends episode and returns the photo album)
+```
 
 The overall aim is to have agents explore the environment, with a fixed action/step budget serving as the main constraint on exploration. There is an additional constraint via a limited photo album size; if the agent wants to take additional photos beyond this limit, it must first delete something to make room. 
 
