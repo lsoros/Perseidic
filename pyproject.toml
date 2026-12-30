@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "httpx>=0.27", "websockets>=12.0"]
+fetch = ["osmnx>=2.0", "mapillary>=1.0.0"]
 
 [project.scripts]
 perseidic-server = "perseidic.server:main"
@@ -35,12 +36,15 @@ include = [
   "/scripts",
   "/tests",
   "/Dockerfile",
+  "/.dockerignore",
   "/docker-compose.yml",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+# Delete tmp_path directories after the run.
+tmp_path_retention_policy = "none"
 markers = [
   "docker: builds/runs local Docker image (opt-in via PERSEIDIC_DOCKER_TEST=1)",
 ]

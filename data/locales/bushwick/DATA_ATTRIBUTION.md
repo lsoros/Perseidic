@@ -12,3 +12,4 @@ When replacing placeholders:
 - Do not commit API tokens; use `.env` (see `.env.example`)
 
 Graph size is chosen for an ~120 action budget, not geographic completeness.
+Node ids in `graph.json` are opaque (`n00`, …) so agents are not handed street names via pose ids.

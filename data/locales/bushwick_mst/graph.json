@@ -1,0 +1,411 @@
+{
+  "locale_id": "bushwick",
+  "description": "Budget-sized still-graph. Opaque node ids; topology only.",
+  "rotation_degrees": 90,
+  "start": {
+    "node_id": "n00",
+    "facing": 0
+  },
+  "nodes": [
+    {
+      "id": "n00",
+      "label": "n00",
+      "edges": {
+        "0": "n13",
+        "90": null,
+        "180": null,
+        "270": "n05"
+      },
+      "stills": {
+        "0": "stills/n00_0.jpg",
+        "90": "stills/n00_90.jpg",
+        "180": "stills/n00_180.jpg",
+        "270": "stills/n00_270.jpg"
+      }
+    },
+    {
+      "id": "n01",
+      "label": "n01",
+      "edges": {
+        "0": "n24",
+        "90": null,
+        "180": null,
+        "270": "n03"
+      },
+      "stills": {
+        "0": "stills/n01_0.jpg",
+        "90": "stills/n01_90.jpg",
+        "180": "stills/n01_180.jpg",
+        "270": "stills/n01_270.jpg"
+      }
+    },
+    {
+      "id": "n02",
+      "label": "n02",
+      "edges": {
+        "0": null,
+        "90": "n07",
+        "180": null,
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n02_0.jpg",
+        "90": "stills/n02_90.jpg",
+        "180": "stills/n02_180.jpg",
+        "270": "stills/n02_270.jpg"
+      }
+    },
+    {
+      "id": "n03",
+      "label": "n03",
+      "edges": {
+        "0": null,
+        "90": "n01",
+        "180": null,
+        "270": "n10"
+      },
+      "stills": {
+        "0": "stills/n03_0.jpg",
+        "90": "stills/n03_90.jpg",
+        "180": "stills/n03_180.jpg",
+        "270": "stills/n03_270.jpg"
+      }
+    },
+    {
+      "id": "n04",
+      "label": "n04",
+      "edges": {
+        "0": null,
+        "90": null,
+        "180": null,
+        "270": "n21"
+      },
+      "stills": {
+        "0": "stills/n04_0.jpg",
+        "90": "stills/n04_90.jpg",
+        "180": "stills/n04_180.jpg",
+        "270": "stills/n04_270.jpg"
+      }
+    },
+    {
+      "id": "n05",
+      "label": "n05",
+      "edges": {
+        "0": null,
+        "90": "n00",
+        "180": null,
+        "270": "n06"
+      },
+      "stills": {
+        "0": "stills/n05_0.jpg",
+        "90": "stills/n05_90.jpg",
+        "180": "stills/n05_180.jpg",
+        "270": "stills/n05_270.jpg"
+      }
+    },
+    {
+      "id": "n06",
+      "label": "n06",
+      "edges": {
+        "0": null,
+        "90": "n05",
+        "180": null,
+        "270": "n19"
+      },
+      "stills": {
+        "0": "stills/n06_0.jpg",
+        "90": "stills/n06_90.jpg",
+        "180": "stills/n06_180.jpg",
+        "270": "stills/n06_270.jpg"
+      }
+    },
+    {
+      "id": "n07",
+      "label": "n07",
+      "edges": {
+        "0": "n18",
+        "90": "n12",
+        "180": null,
+        "270": "n02"
+      },
+      "stills": {
+        "0": "stills/n07_0.jpg",
+        "90": "stills/n07_90.jpg",
+        "180": "stills/n07_180.jpg",
+        "270": "stills/n07_270.jpg"
+      }
+    },
+    {
+      "id": "n08",
+      "label": "n08",
+      "edges": {
+        "0": "n15",
+        "90": "n21",
+        "180": null,
+        "270": "n09"
+      },
+      "stills": {
+        "0": "stills/n08_0.jpg",
+        "90": "stills/n08_90.jpg",
+        "180": "stills/n08_180.jpg",
+        "270": "stills/n08_270.jpg"
+      }
+    },
+    {
+      "id": "n09",
+      "label": "n09",
+      "edges": {
+        "0": null,
+        "90": "n08",
+        "180": null,
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n09_0.jpg",
+        "90": "stills/n09_90.jpg",
+        "180": "stills/n09_180.jpg",
+        "270": "stills/n09_270.jpg"
+      }
+    },
+    {
+      "id": "n10",
+      "label": "n10",
+      "edges": {
+        "0": "n14",
+        "90": "n03",
+        "180": null,
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n10_0.jpg",
+        "90": "stills/n10_90.jpg",
+        "180": "stills/n10_180.jpg",
+        "270": "stills/n10_270.jpg"
+      }
+    },
+    {
+      "id": "n11",
+      "label": "n11",
+      "edges": {
+        "0": null,
+        "90": "n13",
+        "180": null,
+        "270": "n15"
+      },
+      "stills": {
+        "0": "stills/n11_0.jpg",
+        "90": "stills/n11_90.jpg",
+        "180": "stills/n11_180.jpg",
+        "270": "stills/n11_270.jpg"
+      }
+    },
+    {
+      "id": "n12",
+      "label": "n12",
+      "edges": {
+        "0": null,
+        "90": null,
+        "180": null,
+        "270": "n07"
+      },
+      "stills": {
+        "0": "stills/n12_0.jpg",
+        "90": "stills/n12_90.jpg",
+        "180": "stills/n12_180.jpg",
+        "270": "stills/n12_270.jpg"
+      }
+    },
+    {
+      "id": "n13",
+      "label": "n13",
+      "edges": {
+        "0": null,
+        "90": null,
+        "180": "n00",
+        "270": "n11"
+      },
+      "stills": {
+        "0": "stills/n13_0.jpg",
+        "90": "stills/n13_90.jpg",
+        "180": "stills/n13_180.jpg",
+        "270": "stills/n13_270.jpg"
+      }
+    },
+    {
+      "id": "n14",
+      "label": "n14",
+      "edges": {
+        "0": "n17",
+        "90": null,
+        "180": "n10",
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n14_0.jpg",
+        "90": "stills/n14_90.jpg",
+        "180": "stills/n14_180.jpg",
+        "270": "stills/n14_270.jpg"
+      }
+    },
+    {
+      "id": "n15",
+      "label": "n15",
+      "edges": {
+        "0": null,
+        "90": "n11",
+        "180": "n08",
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n15_0.jpg",
+        "90": "stills/n15_90.jpg",
+        "180": "stills/n15_180.jpg",
+        "270": "stills/n15_270.jpg"
+      }
+    },
+    {
+      "id": "n16",
+      "label": "n16",
+      "edges": {
+        "0": "n20",
+        "90": null,
+        "180": null,
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n16_0.jpg",
+        "90": "stills/n16_90.jpg",
+        "180": "stills/n16_180.jpg",
+        "270": "stills/n16_270.jpg"
+      }
+    },
+    {
+      "id": "n17",
+      "label": "n17",
+      "edges": {
+        "0": "n22",
+        "90": null,
+        "180": "n14",
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n17_0.jpg",
+        "90": "stills/n17_90.jpg",
+        "180": "stills/n17_180.jpg",
+        "270": "stills/n17_270.jpg"
+      }
+    },
+    {
+      "id": "n18",
+      "label": "n18",
+      "edges": {
+        "0": "n23",
+        "90": "n20",
+        "180": "n07",
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n18_0.jpg",
+        "90": "stills/n18_90.jpg",
+        "180": "stills/n18_180.jpg",
+        "270": "stills/n18_270.jpg"
+      }
+    },
+    {
+      "id": "n19",
+      "label": "n19",
+      "edges": {
+        "0": null,
+        "90": "n06",
+        "180": null,
+        "270": "n24"
+      },
+      "stills": {
+        "0": "stills/n19_0.jpg",
+        "90": "stills/n19_90.jpg",
+        "180": "stills/n19_180.jpg",
+        "270": "stills/n19_270.jpg"
+      }
+    },
+    {
+      "id": "n20",
+      "label": "n20",
+      "edges": {
+        "0": null,
+        "90": null,
+        "180": "n16",
+        "270": "n18"
+      },
+      "stills": {
+        "0": "stills/n20_0.jpg",
+        "90": "stills/n20_90.jpg",
+        "180": "stills/n20_180.jpg",
+        "270": "stills/n20_270.jpg"
+      }
+    },
+    {
+      "id": "n21",
+      "label": "n21",
+      "edges": {
+        "0": null,
+        "90": "n04",
+        "180": null,
+        "270": "n08"
+      },
+      "stills": {
+        "0": "stills/n21_0.jpg",
+        "90": "stills/n21_90.jpg",
+        "180": "stills/n21_180.jpg",
+        "270": "stills/n21_270.jpg"
+      }
+    },
+    {
+      "id": "n22",
+      "label": "n22",
+      "edges": {
+        "0": null,
+        "90": "n23",
+        "180": "n17",
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n22_0.jpg",
+        "90": "stills/n22_90.jpg",
+        "180": "stills/n22_180.jpg",
+        "270": "stills/n22_270.jpg"
+      }
+    },
+    {
+      "id": "n23",
+      "label": "n23",
+      "edges": {
+        "0": null,
+        "90": null,
+        "180": "n18",
+        "270": "n22"
+      },
+      "stills": {
+        "0": "stills/n23_0.jpg",
+        "90": "stills/n23_90.jpg",
+        "180": "stills/n23_180.jpg",
+        "270": "stills/n23_270.jpg"
+      }
+    },
+    {
+      "id": "n24",
+      "label": "n24",
+      "edges": {
+        "0": null,
+        "90": "n19",
+        "180": "n01",
+        "270": null
+      },
+      "stills": {
+        "0": "stills/n24_0.jpg",
+        "90": "stills/n24_90.jpg",
+        "180": "stills/n24_180.jpg",
+        "270": "stills/n24_270.jpg"
+      }
+    }
+  ]
+}

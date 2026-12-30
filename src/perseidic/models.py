@@ -1,4 +1,7 @@
-"""OpenEnv action / observation / state models."""
+"""OpenEnv action / observation / state models.
+
+The server and environment share these schemas for HTTP, WebSocket, and in-process play.
+"""
 
 from __future__ import annotations
 
@@ -34,29 +37,37 @@ class PerseidicAction(Action):
 
 
 class AlbumSlotView(BaseModel):
-    slot: int
+    """Album slot as the agent sees it: index and caption, with no image ref."""
+
+    slot: int  # album index, 0 through 4
     caption: str
 
 
 class StructuredStatus(BaseModel):
+    """Budget, album captions, and pose shown to the agent."""
+
     budget_remaining: int
     album_used: int
-    album_capacity: int = 5
+    album_capacity: int = 5  # album slots, indexed 0 through 4
     captions: list[AlbumSlotView] = Field(default_factory=list)
     pose_node_id: str = ""
-    pose_facing: int = 0
+    pose_facing: int = 0  # degrees clockwise from north
 
 
 class PerseidicObservation(Observation):
     """Agent-facing observation (filtered from raw sim result)."""
 
     mode_preamble: str = ""
+    # Author-owned task text; presence governed by episode task_brief_policy
+    task_brief: str = ""
     status: StructuredStatus = Field(default_factory=lambda: StructuredStatus(
         budget_remaining=0,
         album_used=0,
     ))
-    # RGB still as PNG bytes base64, or empty when structured_only / missing
-    frame_png_base64: str = ""
+    # RGB still bytes as base64. Empty in glyph and structured_only modes.
+    frame_base64: str = ""
+    # Encoding of frame_base64: "jpeg" or "png". Empty when there is no frame or the format is unknown.
+    frame_format: str = ""
     # Optional glyph framebuffer (newline-separated rows)
     glyph_frame: str = ""
     # Semantic text stub — content owned by you later; empty in v0.5
@@ -69,7 +80,7 @@ class PerseidicObservation(Observation):
 class PerseidicState(State):
     """Internal episode state (not the scenic observation)."""
 
-    config_path: Optional[str] = None
+    config_path: Optional[str] = None  # absolute YAML path; None before reset or when built in code
     locale_id: str = "bushwick"
     backend: str = "inprocess"
     failed_action_count: int = 0

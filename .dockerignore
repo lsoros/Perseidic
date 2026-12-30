@@ -1,0 +1,14 @@
+# Send Docker only what the Dockerfile copies. This keeps locale packs, logs,
+# virtualenvs, and .env out of the build context. Add new COPY sources here.
+*
+!pyproject.toml
+!README.md
+!LICENSE
+!src
+!configs
+!scripts
+!examples
+
+**/__pycache__
+**/*.py[cod]
+**/.env

@@ -1,4 +1,4 @@
-"""Generate placeholder PNG stills for every node/facing in a locale graph."""
+"""Generate placeholder stills for every node/facing in a locale graph."""
 
 from __future__ import annotations
 
@@ -10,12 +10,35 @@ from PIL import Image, ImageDraw
 
 
 def main() -> None:
+    """Write placeholder stills for graph paths that do not already exist.
+
+    Purpose:
+        Fill missing still files so a stub pack can load, while leaving real fetched or curated stills in place.
+
+    Usage:
+        Call on the host during local stub setup with an explicit `--locale`. Docker builds do not run it. Skip overwrite when every graph still path already exists.
+
+    Args:
+        none
+
+    Returns:
+        none
+
+    Raises:
+        SystemExit: If `--locale` is missing.
+        OSError: If graph.json cannot be read or a still cannot be written.
+        json.JSONDecodeError: If graph.json is not valid JSON.
+        KeyError: If graph.json has no `nodes` list.
+
+    Side effects:
+        Parses argv. Reads graph.json. Creates stills/ as needed. Writes an image in the format its suffix names only when the destination file is absent. Prints each write or keep. Raises SystemExit, OSError, JSONDecodeError, or KeyError when the locale pack cannot be read or written.
+    """
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--locale",
         type=Path,
-        default=Path("data/locales/bushwick"),
-        help="Locale directory containing graph.json",
+        required=True,
+        help="Locale directory containing graph.json. Required.",
     )
     args = parser.parse_args()
     locale = args.locale
@@ -29,6 +52,9 @@ def main() -> None:
                 continue
             out = locale / rel
             out.parent.mkdir(parents=True, exist_ok=True)
+            if out.is_file():
+                print(f"keep existing {out}")
+                continue
             label = f"{node['id']} @ {facing}"
             img = Image.new("RGB", (640, 360), (40, 55, 70))
             draw = ImageDraw.Draw(img)

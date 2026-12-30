@@ -1,0 +1,40 @@
+# Example episode config — copy and edit for your own runs.
+# Load with: EpisodeConfig.from_yaml("examples/episode_bushwick.yaml")
+# (or point your runner / server at this path once wired).
+
+max_steps: 120
+rotation_degrees: 90
+fail_actions_consume_budget: true
+
+# none | neg_failed_actions | photos_taken | photos_submitted | captioned_photos_submitted
+reward_scheme: captioned_photos_submitted
+observation_mode: rgb
+expose_step_errors: false
+mode_preamble_version: "v0.5"
+
+# every_step: include task_brief on every observation
+# reset_only: include task_brief only on reset; later steps omit it
+task_brief_policy: every_step
+
+# Path relative to repo root (itinerary-RL style: problem/task is its own file)
+task: examples/tasks/bushwick_inhabit_use.yaml
+
+sim:
+  backend: inprocess
+  godot:
+    host: 127.0.0.1
+    port: 8765
+    auto_launch: false
+    project_dir: godot/perseidic_sim
+
+locale:
+  id: bushwick
+  path: data/locales/bushwick_mst
+
+logging:
+  dir: logs
+  write_episode_jsonl: true
+  # Logs always record an image pointer (path + sha256). true also embeds base64 frames.
+  embed_frames: false
+  # Write <episode>.album.json here when an episode ends. View with scripts/view_album.py.
+  export_album: true

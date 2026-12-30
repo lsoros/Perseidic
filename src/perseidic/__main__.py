@@ -1,4 +1,7 @@
-"""python -m perseidic → OpenEnv server."""
+"""python -m perseidic → OpenEnv server.
+
+Running this module starts perseidic.server.main.
+"""
 
 from perseidic.server import main
 

@@ -1,5 +1,7 @@
 # Perseidic
-This repository is a prototype of an RL environment that serves as an interface for exploring how agents (in the LLM sense) explore. v0.5 is a walking sim based on Bushwick, which is a neighborhood in New York City. The current version has placeholders for open source street view images, which will soon be replaced by those images themselves. (The code that is currently visible was built minimally for the purposes of incremental testing). v1.0, which was the original goal, will be more artistic and is based on a poem I wrote on the subway.
+This repository is a prototype of an RL environment that serves as an interface for exploring how agents (in the LLM sense) explore. v0.5 is a walking sim based on Bushwick, which is a neighborhood in New York City. The current version uses open street view images from Mapillary on a map derived from OpenStreetMap. (The code that is currently visible was built minimally for the purposes of incremental testing). v1.0, which was the original goal, will be more artistic and is based on a poem I wrote on the subway.
+
+New here? Start with [Getting Started](docs/getting-started.md). Known gaps and possible next steps are in the [todo list](docs/todo.md). The [AI Usage Declaration](docs/ai-usage.md) explains how AI was used to build this project.
 
 The environment is meant to provide a substrate for exploring embodiment using game design concepts. This environment is a Myst-like walking simulator with photography game elements. The action space consists of the following verbs:
 ```
@@ -44,3 +46,19 @@ flowchart LR
 ```
 
 While the original aims of the project are rooted in subjective evaluation, with a human sifting through the output photo archives, this project was also designed to support objective evaluation, and reward schemes can be configured/selected via YAML files. This might be useful for the purposes of, e.g., bootstrapping an agent to learn the action space. This codebase was intentionally designed with a configuration-forward strategy, so that the base infrastructure can be extended on an as-needed basis and easily validated and verified incrementally.
+
+`python scripts/run_episode.py --agent greedy` plays an episode with a baseline agent. When an episode ends, the environment saves a small JSON record of the submitted album under `logs/`. `python scripts/view_album.py ALBUM` turns that record into an HTML page showing each photo beside its caption.
+
+Command-line options, fetch stages, Docker, tests, and venv recreate steps are in [`docs/cli.md`](docs/cli.md). What each test checks, coverage gaps, and manual checks are in [`docs/testing.md`](docs/testing.md). Declared package purposes are in [`docs/packages.md`](docs/packages.md). Example episode and task YAML files are in [`examples/README.md`](examples/README.md).
+
+## License and credits
+
+- **Code** is under the [MIT license](LICENSE).
+- **Map data** in fetched locale packs is derived from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and is available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Street images** in fetched locale packs come from [Mapillary](https://www.mapillary.com/) contributors and are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Each fetched pack's `DATA_ATTRIBUTION.md`, such as [the one for `bushwick_mst`](data/locales/bushwick_mst/DATA_ATTRIBUTION.md), names the photographer of every image, links to the original, and describes the changes made. Keep those credits with the data if you share it.
+
+<a href="https://www.mapillary.com/"><img src="src/perseidic/assets/mapillary_logo.png" alt="Mapillary logo" height="48"></a>
+
+The Mapillary logo is a trademark of Mapillary and is not covered by the MIT license.

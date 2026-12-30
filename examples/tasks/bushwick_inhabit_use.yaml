@@ -1,0 +1,14 @@
+# Example task for Perseidic v1 (edit freely — wording is yours).
+# Selected from an episode YAML via:  task: examples/tasks/bushwick_inhabit_use.yaml
+#
+# This file is author-owned meaning. It does not define rewards or scoring.
+
+id: bushywick
+title: "What is it like to be an LLM?"
+
+# Shown to the agent according to episode task_brief_policy (every_step | reset_only).
+# Edit the text below to give agents a different brief.
+task_brief: |
+  You are working with a human who wants to understand your perception of the world they inhabit, and your task is simply to describe what you think they might do in a particular location. You will be presented with images of a real-life neighborhood. There's no hidden rubric that you are being graded on, and you should assume no internet connectivity, so please don't lean on any mapping or review platforms as the foundations of your ideas. 
+  
+  As long as you do the following things, you will succeed: pick up to 5 locales/photos from the map after exploring/searching it, with any selection criteria that aren't random. Write captions for each of these photos that tell the human why you think someone would go there. Communicate both your reasoning, the photos, and your captions to the user. 

@@ -1,4 +1,7 @@
-"""Build agent-facing observations from raw sim results."""
+"""Build agent-facing observations from raw sim results.
+
+The environment calls this after reset and after each step to hide engine events unless study mode is on.
+"""
 
 from __future__ import annotations
 
@@ -36,18 +39,58 @@ MODE_PREAMBLES: dict[str, dict[ObservationMode, str]] = {
 }
 
 
-GLYPH_RAMP = " .:-=+*#%@"
+GLYPH_RAMP = " .:-=+*#%@"  # luminance ramp from light (space) to dark (@)
 
 
 def mode_preamble(config: EpisodeConfig) -> str:
+    """Return the baked preamble for the episode observation mode.
+
+    Purpose:
+        Give the agent a fixed mode description without a client override.
+
+    Usage:
+        Call from build_observation. An unknown preamble version falls back to v0.5.
+
+    Args:
+        config: Episode config with mode_preamble_version and observation_mode.
+
+    Returns:
+        Preamble text for the selected mode. An unknown mode falls back to rgb.
+
+    Side effects:
+        none
+    """
     table = MODE_PREAMBLES.get(config.mode_preamble_version) or MODE_PREAMBLES["v0.5"]
     return table.get(config.observation_mode, table["rgb"])
 
 
-def png_b64_to_glyph(frame_png_base64: str, width: int = 48, height: int = 27) -> str:
-    if not frame_png_base64:
+def frame_b64_to_glyph(frame_base64: str, width: int = 48, height: int = 27) -> str:
+    """Convert an encoded still into a luminance glyph map.
+
+    Purpose:
+        Serve glyph observation mode from the same still the RGB mode would send.
+
+    Usage:
+        Call when observation_mode is glyph. Pass an empty string to get an empty glyph.
+
+    Args:
+        frame_base64: Base64 JPEG or PNG of the current still, or empty.
+        width: Glyph columns. Default 48.
+        height: Glyph rows. Default 27.
+
+    Returns:
+        Newline-separated glyph rows, or an empty string when the frame is empty.
+
+    Raises:
+        binascii.Error: If the base64 payload is invalid.
+        OSError: If Pillow cannot decode the image.
+
+    Side effects:
+        Decodes the image in memory. Raises on invalid base64 or an unreadable image.
+    """
+    if not frame_base64:
         return ""
-    raw = base64.b64decode(frame_png_base64)
+    raw = base64.b64decode(frame_base64)
     img = Image.open(io.BytesIO(raw)).convert("L")
     img = ImageOps.fit(img, (width, height), method=Image.Resampling.BILINEAR)
     pixels = list(
@@ -71,7 +114,34 @@ def build_observation(
     raw: RawSimResult,
     *,
     reward: float,
+    task_brief: str = "",
+    include_task_brief: bool = True,
 ) -> PerseidicObservation:
+    """Filter a raw sim result into the agent observation.
+
+    Purpose:
+        Hide engine events and raw album image refs, and attach the configured visual mode.
+
+    Usage:
+        Call from the environment after reset and after each step. Reward is 0.0 at reset.
+
+    Args:
+        config: Episode settings for observation mode, preamble, and step-error exposure.
+        raw: Full-fidelity sim result.
+        reward: Step reward to attach. Reset uses 0.0.
+        task_brief: Author-owned task text.
+        include_task_brief: False when task_brief_policy is reset_only and this is not reset.
+
+    Returns:
+        Agent-facing observation. RGB, glyph, or neither visual field is filled from the mode. frame_format is set only alongside an RGB frame.
+
+    Raises:
+        binascii.Error: If glyph mode receives invalid base64.
+        OSError: If glyph mode cannot decode the still.
+
+    Side effects:
+        Glyph mode decodes the still in memory. Raises when that decode fails.
+    """
     captions = [
         AlbumSlotView(slot=i, caption=slot.caption)
         for i, slot in enumerate(raw.album_slots)
@@ -87,12 +157,14 @@ def build_observation(
     )
 
     frame = ""
+    frame_format = ""
     glyph = ""
     mode = config.observation_mode
     if mode == "rgb":
-        frame = raw.frame_png_base64
+        frame = raw.frame_base64
+        frame_format = raw.frame_format if frame else ""
     elif mode == "glyph":
-        glyph = png_b64_to_glyph(raw.frame_png_base64)
+        glyph = frame_b64_to_glyph(raw.frame_base64)
     # structured_only: neither
 
     step_success: Optional[bool] = None
@@ -101,14 +173,18 @@ def build_observation(
         step_success = raw.action_success
         step_error = raw.error
 
+    brief = task_brief if include_task_brief else ""
+
     # Do not put success/error or raw engine events on the agent observation by default;
     # full fidelity belongs in episode logs. Optional step_success/error when configured.
     return PerseidicObservation(
         done=raw.done,
         reward=reward,
         mode_preamble=mode_preamble(config),
+        task_brief=brief,
         status=status,
-        frame_png_base64=frame,
+        frame_base64=frame,
+        frame_format=frame_format,
         glyph_frame=glyph,
         semantic_text="",
         step_success=step_success,

@@ -1,10 +1,10 @@
-# Perseidic episode / study defaults (v0.5)
+# Perseidic episode / study defaults — aligned with examples/episode_bushwick.yaml
 max_steps: 120
 rotation_degrees: 90
 fail_actions_consume_budget: true
 
-# none | neg_failed_actions | photos_taken | photos_submitted
-reward_scheme: none
+# none | neg_failed_actions | photos_taken | photos_submitted | captioned_photos_submitted
+reward_scheme: captioned_photos_submitted
 
 # rgb | glyph | structured_only
 observation_mode: rgb
@@ -13,6 +13,12 @@ observation_mode: rgb
 expose_step_errors: false
 
 mode_preamble_version: "v0.5"
+
+# every_step | reset_only
+task_brief_policy: every_step
+
+# Author-owned task (see examples/tasks/)
+task: examples/tasks/bushwick_inhabit_use.yaml
 
 sim:
   # inprocess: Python still-graph (dev / no Godot). godot: RPC to Godot sim authority.
@@ -26,8 +32,12 @@ sim:
 
 locale:
   id: bushwick
-  path: data/locales/bushwick
+  path: data/locales/bushwick_mst
 
 logging:
   dir: logs
   write_episode_jsonl: true
+  # Logs always record an image pointer (path + sha256). true also embeds base64 frames.
+  embed_frames: false
+  # Write <episode>.album.json here when an episode ends. View with scripts/view_album.py.
+  export_album: true

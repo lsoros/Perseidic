@@ -1,0 +1,15 @@
+# Example fetch config for graph mode and still search.
+# If both this file and a command-line flag set the same setting, the command line wins.
+# Allowed graph_mode values: mst, s2, s3.
+# If the mode is omitted from both the command line and this file, fetch uses mst.
+graph_mode: mst
+
+# Still search distances in meters. Both must be positive numbers.
+# Fetch takes the nearest ring around a pose that has a suitable image,
+# then picks the image in that ring whose heading best matches the facing.
+still_ring_width_m: 50
+# Farthest an image may be from its pose. Fetch fails if a facing has none in range.
+still_max_distance_m: 300
+
+# Longest side of each saved JPEG still, in whole pixels. Smaller images are not enlarged.
+still_max_size_px: 1024

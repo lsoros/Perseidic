@@ -1,4 +1,7 @@
-"""OpenEnv HTTP / WebSocket server entrypoint."""
+"""OpenEnv HTTP / WebSocket server entrypoint.
+
+`python -m perseidic` and the server console script start this app.
+"""
 
 from __future__ import annotations
 
@@ -17,6 +20,27 @@ app = create_app(
 
 
 def main(host: str = "0.0.0.0", port: int = 8000) -> None:
+    """Parse optional host and port, then run the OpenEnv app.
+
+    Purpose:
+        Start the HTTP and WebSocket server for local play and Docker.
+
+    Usage:
+        Call as a module or console script. Default host is 0.0.0.0 and default port is 8000 unless flags override them.
+
+    Args:
+        host: Default bind host when --host is omitted.
+        port: Default bind port when --port is omitted.
+
+    Returns:
+        none
+
+    Raises:
+        SystemExit: If argv is invalid.
+
+    Side effects:
+        Parses argv, then blocks in uvicorn.run serving the app. Raises SystemExit when argparse rejects the flags.
+    """
     import argparse
 
     import uvicorn

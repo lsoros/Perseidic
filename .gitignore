@@ -20,6 +20,12 @@ dist/
 build/
 .venv/
 venv/
+# Virtualenv created in the repo root
+/pyvenv.cfg
+/bin/
+/lib/
+/include/
+/lib64
 .env
 .python-version
 .pytest_cache/
@@ -36,6 +42,7 @@ logs/_test*/
 # Locale secrets / bulky caches (keep graph stubs tracked)
 data/locales/**/cache/
 data/locales/**/raw/
+data/locales/**/authoring.json
 
 # OS / editor
 .DS_Store
