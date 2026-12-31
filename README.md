@@ -1,6 +1,8 @@
 # Perseidic
 This repository is a prototype of an RL environment that serves as an interface for exploring how agents (in the LLM sense) explore. v0.5 is a walking sim based on Bushwick, which is a neighborhood in New York City. The current version uses open street view images from Mapillary on a map derived from OpenStreetMap. (The code that is currently visible was built minimally for the purposes of incremental testing). v1.0, which was the original goal, will be more artistic and is based on a poem I wrote on the subway.
 
+Please note that the rest of this README is AI-augmented with helpful links, etc. 
+
 New here? Start with [Getting Started](docs/getting-started.md). Known gaps and possible next steps are in the [todo list](docs/todo.md). The [AI Usage Declaration](docs/ai-usage.md) explains how AI was used to build this project.
 
 The environment is meant to provide a substrate for exploring embodiment using game design concepts. This environment is a Myst-like walking simulator with photography game elements. The action space consists of the following verbs:
