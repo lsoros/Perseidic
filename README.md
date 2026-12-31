@@ -3,7 +3,7 @@ This repository is a prototype of an RL environment that serves as an interface 
 
 Please note that the rest of this README is AI-augmented with helpful links, etc. 
 
-New here? Start with [Getting Started](docs/getting-started.md). Known gaps and possible next steps are in the [todo list](docs/todo.md). The [AI Usage Declaration](docs/ai-usage.md) explains how AI was used to build this project.
+Looking for a tutorial? Start with [Getting Started](docs/getting-started.md). Known gaps and possible next steps are in the [todo list](docs/todo.md). Additionally, the [AI Usage Declaration](docs/ai-usage.md) documents the author's AI design practices and process. 
 
 The environment is meant to provide a substrate for exploring embodiment using game design concepts. This environment is a Myst-like walking simulator with photography game elements. The action space consists of the following verbs:
 ```
@@ -14,6 +14,8 @@ The environment is meant to provide a substrate for exploring embodiment using g
 - delete_photo
 - submit (ends episode and returns the photo album)
 ```
+
+On episode end, a script can be run to generate a HTML photo album that can be rendered in your favorite web browser. See the tutorials and docs for more information.
 
 The overall aim is to have agents explore the environment, with a fixed action/step budget serving as the main constraint on exploration. There is an additional constraint via a limited photo album size; if the agent wants to take additional photos beyond this limit, it must first delete something to make room. 
 
